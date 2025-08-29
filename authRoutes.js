@@ -7,8 +7,8 @@ const GoogleStrategy = require("passport-google-oauth20").Strategy;
 
 // Configuração do Passport para GitHub
 passport.use(new GitHubStrategy({
-    clientID: "Ov23liNeP2KsKOl04y6y",
-    clientSecret: "9c867c3994274f90387b48b393d89354e0f721be",
+    clientID: "ColoqueAquiSeuClientID",
+    clientSecret: "ColoqueAquiSeuClientSecret",
     callbackURL: "http://localhost:3000/auth/github/callback"
   },
   function(accessToken, refreshToken, profile, done) {
@@ -18,8 +18,8 @@ passport.use(new GitHubStrategy({
 
 // Configuração do Passport para Google
 passport.use(new GoogleStrategy({
-    clientID: "939527392576-fhhfvoqs0bripn0gu777qho4smqocifd.apps.googleusercontent.com",
-    clientSecret: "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", // Substitua pelo seu Client Secret do Google
+    clientID: "ColoqueAquiSeuClientID",
+    clientSecret: "ColoqueAquiSeuClientSecret", // Substitua pelo seu Client Secret do Google
     callbackURL: "http://localhost:3000/auth/google/callback"
   },
   function(accessToken, refreshToken, profile, done) {
@@ -47,12 +47,12 @@ function getClientIp(req) {
 
 // Rota GET para página de login
 router.get("/login", (req, res) => {
-    res.sendFile(path.join(__dirname, "views", "partials", "login.html"));
+    res.sendFile(path.join(__dirname, "public", "auth", "login.html"));
 });
 
 // Rota GET para página de registro
 router.get("/register", (req, res) => {
-    res.sendFile(path.join(__dirname, "views", "partials", "register.html"));
+    res.sendFile(path.join(__dirname, "public", "auth", "register.html"));
 });
 
 // Rota POST para lidar com o login (exemplo básico)

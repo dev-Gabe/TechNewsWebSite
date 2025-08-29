@@ -533,3 +533,42 @@ async function uploadProfileImage() {
     }
 }
 
+
+
+// ===== FUNCIONALIDADE DE MOSTRAR/ESCONDER SENHA =====
+
+// Função para alternar visibilidade da senha
+function togglePasswordVisibility(passwordFieldId, toggleButtonId, iconId) {
+    const passwordField = document.getElementById(passwordFieldId);
+    const toggleIcon = document.getElementById(iconId);
+    
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        toggleIcon.classList.remove('bi-eye');
+        toggleIcon.classList.add('bi-eye-slash');
+    } else {
+        passwordField.type = 'password';
+        toggleIcon.classList.remove('bi-eye-slash');
+        toggleIcon.classList.add('bi-eye');
+    }
+}
+
+// Inicializar funcionalidade de mostrar/esconder senha quando a página carregar
+document.addEventListener('DOMContentLoaded', function() {
+    // Para o campo de senha principal (login e registro)
+    const togglePassword = document.getElementById('togglePassword');
+    if (togglePassword) {
+        togglePassword.addEventListener('click', function() {
+            togglePasswordVisibility('senha', 'togglePassword', 'togglePasswordIcon');
+        });
+    }
+    
+    // Para o campo de confirmar senha (apenas no registro)
+    const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+    if (toggleConfirmPassword) {
+        toggleConfirmPassword.addEventListener('click', function() {
+            togglePasswordVisibility('confirmarSenha', 'toggleConfirmPassword', 'toggleConfirmPasswordIcon');
+        });
+    }
+});
+

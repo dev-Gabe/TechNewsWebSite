@@ -262,7 +262,7 @@ async function validarLogin(username, senha, ip, userAgent = "") {
     }
 }
 
-const CLIENT_ID = "939527392576-fhhfvoqs0bripn0gu777qho4smqocifd.apps.googleusercontent.com";
+const CLIENT_ID = "ColoqueAquiSeuClientID";
 const client = new OAuth2Client(CLIENT_ID);
 
 async function verifyGoogleToken(token) {
@@ -319,8 +319,8 @@ module.exports = {
     loginComGoogle
 };
 
-const GITHUB_CLIENT_ID = "Ov23liNeP2KsKOl04y6y";
-const GITHUB_CLIENT_SECRET = "9c867c3994274f90387b48b393d89354e0f721be";
+const GITHUB_CLIENT_ID = "ColoqueAquiSeuClientID";
+const GITHUB_CLIENT_SECRET = "ColoqueAquiSeuClientSecret";
 
 async function getGithubAccessToken(code) {
     const { default: fetch } = await import("node-fetch");
