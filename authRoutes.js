@@ -7,8 +7,8 @@ const GoogleStrategy = require("passport-google-oauth20").Strategy;
 
 // Configuração do Passport para GitHub
 passport.use(new GitHubStrategy({
-    clientID: "ColoqueAquiSeuClientID",
-    clientSecret: "ColoqueAquiSeuClientSecret",
+    clientID: "Ov23liNeP2KsKOl04y6y",
+    clientSecret: "9c867c3994274f90387b48b393d89354e0f721be",
     callbackURL: "http://localhost:3000/auth/github/callback"
   },
   function(accessToken, refreshToken, profile, done) {
@@ -18,8 +18,8 @@ passport.use(new GitHubStrategy({
 
 // Configuração do Passport para Google
 passport.use(new GoogleStrategy({
-    clientID: "ColoqueAquiSeuClientID",
-    clientSecret: "ColoqueAquiSeuClientSecret", // Substitua pelo seu Client Secret do Google
+    clientID: "939527392576-fhhfvoqs0bripn0gu777qho4smqocifd.apps.googleusercontent.com",
+    clientSecret: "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", // Substitua pelo seu Client Secret do Google
     callbackURL: "http://localhost:3000/auth/google/callback"
   },
   function(accessToken, refreshToken, profile, done) {

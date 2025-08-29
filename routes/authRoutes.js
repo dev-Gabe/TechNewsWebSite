@@ -9,8 +9,8 @@ const GitHubStrategy = require("passport-github2").Strategy;
 
 // Configuração do Passport para GitHub
 passport.use(new GitHubStrategy({
-    clientID: "SuaClientID",
-    clientSecret: "ColoqueAquiSeuClientSecret",
+    clientID: "Ov23liNeP2KsKOl04y6y",
+    clientSecret: "9c867c3994274f90387b48b393d89354e0f721be",
     callbackURL: "http://localhost:3000/auth/github/callback"
   },
   function(accessToken, refreshToken, profile, done) {
