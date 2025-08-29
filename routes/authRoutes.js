@@ -1,112 +1,101 @@
-const express = require('express');
+const express = require("express");
+const path = require("path");
 const router = express.Router();
-const authController = require('../controllers/authController');
-const { OAuth2Client } = require('google-auth-library');
+const authController = require("../authController"); // Caminho corrigido
+const passport = require("passport");
+const GitHubStrategy = require("passport-github2").Strategy;
 
-// Configuração do Google OAuth
-const client = new OAuth2Client('878093863166-s3ourco04e8nopjrkjivhs8l5hqpfl0h.apps.googleusercontent.com');
+// Configuração do Passport para GitHub
+passport.use(new GitHubStrategy({
+    clientID: "Ov23liNeP2KsKOl04y6y",
+    clientSecret: "9c867c3994274f90387b48b393d89354e0f721be",
+    callbackURL: "http://localhost:3000/auth/github/callback"
+  },
+  function(accessToken, refreshToken, profile, done) {
+    return done(null, profile);
+  }
+));
 
-// Middleware para capturar IP real do cliente
-function obterIpReal(req) {
-    return req.headers['x-forwarded-for'] || 
-           req.headers['x-real-ip'] || 
-           req.connection.remoteAddress || 
-           req.socket.remoteAddress ||
-           (req.connection.socket ? req.connection.socket.remoteAddress : null) ||
-           req.ip ||
-           '127.0.0.1';
-}
+passport.serializeUser(function(user, done) {
+  done(null, user);
+});
 
-// Rota POST para registro
-router.post('/registrar', async (req, res) => {
-    const { username, senha } = req.body;
-    try {
-        await authController.registrarUsuario(username, senha);
-        res.json({ 
-            success: true,
-            message: 'Usuário registrado com sucesso!',
-            
-        });
-      } catch (erro) {
-        res.status(400).json({
-            success: false,
-            error: erro.message || 'Erro ao registrar usuário'
-        });
+passport.deserializeUser(function(obj, done) {
+  done(null, obj);
+});
+
+// Rota GET para página de login
+router.get("/login", (req, res) => {
+    res.sendFile(path.join(__dirname, "..", "views", "partials", "login.html"));
+});
+
+// Rota GET para página de registro
+router.get("/register", (req, res) => {
+    res.sendFile(path.join(__dirname, "..", "views", "partials", "register.html"));
+});
+
+// Rota POST para lidar com o login (exemplo básico)
+router.post("/login", (req, res) => {
+    const { username, password } = req.body;
+    if (username === "user" && password === "pass") {
+        req.session.user = { username: username };
+        res.redirect("/profile");
+    } else {
+        res.send("Login falhou. Usuário ou senha inválidos.");
     }
 });
 
-// Rota POST para login
-router.post('/login', async (req, res) => {
-    const { username, senha } = req.body;
-    const ip = obterIpReal(req);
-    const userAgent = req.headers['user-agent'] || '';
-    
-    try {
-        const mensagem = await authController.validarLogin(username, senha, ip, userAgent);
-        res.json({ 
-            success: true,
-            message: mensagem 
-        });
-    } catch (erro) {
-        res.status(401).json({
-            success: false,
-            error: erro.message || 'Credenciais inválidas'
-        });
-    }
+// Rota POST para lidar com o registro (exemplo básico)
+router.post("/register", (req, res) => {
+    const { username, password } = req.body;
+    req.session.user = { username: username };
+    res.redirect("/profile");
 });
+
+// Rotas de autenticação GitHub
+router.get("/github", passport.authenticate("github", { scope: [ "user:email" ] }));
+
+router.get("/github/callback", 
+  passport.authenticate("github", { failureRedirect: "/auth/login" }),
+  function(req, res) {
+    req.session.user = { username: req.user.username, profileImage: req.user.photos[0].value };
+    res.redirect("/profile");
+  });
 
 // Rota POST para login com Google
-router.post('/google', async (req, res) => {
+router.post("/google", async (req, res) => {
     const { credential } = req.body;
-    const ip = obterIpReal(req);
-    const userAgent = req.headers['user-agent'] || '';
-    
     try {
-        // Verificar o token JWT do Google
-        const ticket = await client.verifyIdToken({
-            idToken: credential,
-            audience: '878093863166-s3ourco04e8nopjrkjivhs8l5hqpfl0h.apps.googleusercontent.com'
-        });
-        
+        const ticket = await authController.verifyGoogleToken(credential);
         const payload = ticket.getPayload();
-        const { sub: googleId, email, name, picture } = payload;
+        const { email, name, picture, sub } = payload;
         
-        // Processar login com Google (você pode adaptar conforme sua lógica)
-        const mensagem = await authController.loginComGoogle(googleId, email, name, picture, ip, userAgent);
-        
-        res.json({ 
-            success: true,
-            message: mensagem,
-            user: {
-                email: email,
-                name: name,
-                picture: picture
-            }
-        });
-    } catch (erro) {
-        console.error('Erro no login com Google:', erro);
-        res.status(401).json({
-            success: false,
-            error: 'Token inválido ou erro na autenticação'
-        });
+        // Usar o loginComGoogle para lidar com o registro/login do usuário
+        await authController.loginComGoogle(sub, email, name, picture, req.ip, req.headers["user-agent"]);
+
+        req.session.user = { username: name, profileImage: picture };
+        res.json({ success: true, message: "Login com Google bem-sucedido!" });
+
+    } catch (error) {
+        console.error("Erro no login com Google:", error);
+        res.status(401).json({ success: false, error: "Token inválido ou erro na autenticação" });
     }
 });
 
-// Rota GET para estatísticas de segurança (para administradores)
-router.get('/stats', async (req, res) => {
-    try {
-        const stats = await authController.obterEstatisticasSeguranca();
-        res.json({
-            success: true,
-            data: stats,
-            timestamp: new Date().toISOString()
+// Rota de logout
+router.post("/logout", (req, res) => { // Alterado de GET para POST
+    req.logout(function(err) {
+        if (err) { return next(err); }
+        req.session.destroy(err => {
+            if (err) {
+                return res.redirect("/profile");
+            }
+            res.clearCookie("connect.sid");
+            res.json({ success: true, message: "Logout realizado com sucesso!" }); // Retorna JSON para o frontend
         });
-    } catch (erro) {
-        res.status(500).json({
-            success: false,
-            error: 'Erro ao obter estatísticas'
-        });
-    }
+    });
 });
 
 module.exports = router;
+
+

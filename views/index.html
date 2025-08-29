@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNews - Portal de Notícias de Tecnologia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">TechNews</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/profile">Perfil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/auth/login">Login</a>
+                    </li>
+                </ul>
+                <form class="d-flex search-form" onsubmit="searchNews(event)">
+                    <input class="form-control me-2 search-input" type="search" placeholder="Pesquisar notícias..." aria-label="Search" id="searchInput">
+                    <button class="btn search-btn" type="submit">Pesquisar</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid main-container">
+        <!-- Seção em destaque -->
+        <div class="featured-news">
+            <h2>Portal de Notícias de Tecnologia</h2>
+            <p>Fique por dentro das últimas novidades do mundo tech</p>
+        </div>
+
+        <h1 class="main-title">Últimas Notícias de Tecnologia</h1>
+        
+        <div class="row" id="news-container">
+            <!-- Notícias serão carregadas aqui -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card news-card">
+                    <div class="card-body">
+                        <span class="news-category">Inteligência Artificial</span>
+                        <h5 class="card-title">OpenAI lança subscrição do ChatGPT por menos de 4 euros</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Por: João Silva</h6>
+                        <p class="card-text">A OpenAI anunciou uma nova opção de assinatura mais acessível para o ChatGPT, tornando a inteligência artificial mais disponível para usuários individuais...</p>
+                        <div class="news-date">19 de agosto, 2025</div>
+                        <a href="#" class="card-link">Ler mais</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card news-card">
+                    <div class="card-body">
+                        <span class="news-category">Smartphones</span>
+                        <h5 class="card-title">iPhone 17 chega no próximo mês: saiba todos os rumores</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Por: Maria Santos</h6>
+                        <p class="card-text">Apple se prepara para lançar a nova geração do iPhone com recursos revolucionários. Confira todas as especulações e vazamentos sobre o dispositivo...</p>
+                        <div class="news-date">19 de agosto, 2025</div>
+                        <a href="#" class="card-link">Ler mais</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card news-card">
+                    <div class="card-body">
+                        <span class="news-category">Sistemas Operacionais</span>
+                        <h5 class="card-title">Huawei prevê que HarmonyOS se equipare a Android e iOS</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Por: Carlos Oliveira</h6>
+                        <p class="card-text">A gigante chinesa Huawei tem grandes expectativas para seu sistema operacional HarmonyOS, projetando que alcance a mesma relevância dos concorrentes...</p>
+                        <div class="news-date">19 de agosto, 2025</div>
+                        <a href="#" class="card-link">Ler mais</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card news-card">
+                    <div class="card-body">
+                        <span class="news-category">Tablets</span>
+                        <h5 class="card-title">Galaxy Tab S10 Lite 5G: novo tablet da Samsung</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Por: Ana Costa</h6>
+                        <p class="card-text">Samsung prepara o lançamento de um novo tablet com conectividade 5G, prometendo alta performance e mobilidade para usuários profissionais...</p>
+                        <div class="news-date">18 de agosto, 2025</div>
+                        <a href="#" class="card-link">Ler mais</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card news-card">
+                    <div class="card-body">
+                        <span class="news-category">Energia Solar</span>
+                        <h5 class="card-title">Células solares: descoberta promete melhorias nos sistemas</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Por: Pedro Almeida</h6>
+                        <p class="card-text">Pesquisadores descobriram um segundo efeito essencial além do fotovoltaico que pode revolucionar a eficiência dos painéis solares...</p>
+                        <div class="news-date">18 de agosto, 2025</div>
+                        <a href="#" class="card-link">Ler mais</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card news-card">
+                    <div class="card-body">
+                        <span class="news-category">Redes Sociais</span>
+                        <h5 class="card-title">Instagram lidera, TikTok cresce nas redes sociais</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Por: Lucia Ferreira</h6>
+                        <p class="card-text">Novo relatório mostra as tendências das redes sociais, com Instagram mantendo liderança enquanto TikTok apresenta crescimento acelerado...</p>
+                        <div class="news-date">17 de agosto, 2025</div>
+                        <a href="#" class="card-link">Ler mais</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Botão para carregar mais notícias -->
+        <div class="text-center mt-4">
+            <button class="btn btn-primary btn-lg" onclick="loadMoreNews()">Carregar Mais Notícias</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>
+
+
